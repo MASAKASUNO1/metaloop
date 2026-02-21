@@ -32,7 +32,7 @@ export function reviewOutputSchema(scaleMin = 0, scaleMax = 5): Record<string, u
   return {
     type: "object",
     additionalProperties: false,
-    required: ["summary", "criticalIssues", "criteria"],
+    required: ["summary", "overallScore", "criticalIssues", "criteria"],
     properties: {
       summary: { type: "string" },
       overallScore: { type: "number", minimum: scaleMin, maximum: scaleMax },

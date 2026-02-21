@@ -22,8 +22,9 @@ program
   .command("run")
   .description("Run review/improve loop")
   .option("-c, --config <path>", "config file path", ".metaloop/config.yaml")
-  .action(async (options: { config: string }) => {
-    await runCommand(options.config);
+  .option("-t, --template <path>", "override review template path for this run")
+  .action(async (options: { config: string; template?: string }) => {
+    await runCommand(options.config, options.template);
   });
 
 program.parseAsync(process.argv).catch((error: unknown) => {

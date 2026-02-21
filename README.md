@@ -32,6 +32,9 @@ metaloop init --help
 
 # run with custom config path
 metaloop run -c ./path/to/config.yaml
+
+# run with template override (without editing config)
+metaloop run -t ./path/to/review-template.yaml
 ```
 
 `metaloop init` creates:
@@ -48,7 +51,7 @@ reviewTemplatePath: ./.metaloop/templates/review-template.yaml
 
 reviewer:
   provider: codex
-  model: gpt-5-codex
+  model: gpt-5.3-codex
   options:
     sandboxMode: read-only
     approvalPolicy: never
@@ -88,3 +91,7 @@ Each run writes artifacts to `runOutputDir/<timestamp>/`:
 
 - For OpenCode provider, set model as `provider/model` (e.g. `openai/gpt-5`) or provide `options.providerID`.
 - API keys/auth depend on each SDK/provider runtime configuration.
+- Claude provider defaults to:
+  - `permissionMode: bypassPermissions`
+  - `allowDangerouslySkipPermissions: true`
+  You can override both in `reviewer.options` / `improver.options`.

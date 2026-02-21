@@ -29,16 +29,23 @@ export class ClaudeProvider implements AgentProvider {
 
   async run(request: AgentRunRequest): Promise<AgentRunResponse> {
     const options = request.options ?? {};
+    const permissionModeDefault: PermissionMode = "bypassPermissions";
 
-    const permissionModeDefault: PermissionMode = request.role === "reviewer" ? "default" : "acceptEdits";
+    // Remove CLAUDECODE env var to avoid nested session detection
+    const env: Record<string, string | undefined> = { ...process.env };
+    delete env.CLAUDECODE;
 
     const stream = query({
       prompt: request.prompt,
       options: {
         cwd: request.projectRoot,
         model: request.model,
+        env,
         permissionMode: (asString(options.permissionMode) as PermissionMode | undefined) ?? permissionModeDefault,
-        allowDangerouslySkipPermissions: options.allowDangerouslySkipPermissions === true,
+        allowDangerouslySkipPermissions:
+          typeof options.allowDangerouslySkipPermissions === "boolean"
+            ? options.allowDangerouslySkipPermissions
+            : true,
         maxTurns: asNumber(options.maxTurns),
         outputFormat: request.outputSchema
           ? {
@@ -46,6 +53,9 @@ export class ClaudeProvider implements AgentProvider {
               schema: request.outputSchema,
             }
           : undefined,
+        stderr: (data: string) => {
+          process.stderr.write(`[claude:${request.role}] ${data}\n`);
+        },
       },
     });
 

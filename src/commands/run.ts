@@ -3,7 +3,14 @@ import chalk from "chalk";
 import { ensureConfigExists, loadConfig } from "../config.js";
 import { runLoop } from "../loop.js";
 
-export async function runCommand(configPath: string): Promise<void> {
+function resolveCliPath(value: string): string {
+  if (path.isAbsolute(value)) {
+    return path.normalize(value);
+  }
+  return path.resolve(process.cwd(), value);
+}
+
+export async function runCommand(configPath: string, templatePathOverride?: string): Promise<void> {
   const exists = await ensureConfigExists(configPath);
   if (!exists) {
     throw new Error(
@@ -12,9 +19,13 @@ export async function runCommand(configPath: string): Promise<void> {
   }
 
   const loaded = await loadConfig(configPath);
+  if (templatePathOverride) {
+    loaded.templatePath = resolveCliPath(templatePathOverride);
+  }
 
   console.log(chalk.cyan(`metaloop run started`));
   console.log(`- projectRoot: ${loaded.projectRoot}`);
+  console.log(`- template: ${loaded.templatePath}`);
   console.log(`- reviewer: ${loaded.value.reviewer.provider}/${loaded.value.reviewer.model}`);
   console.log(`- improver: ${loaded.value.improver.provider}/${loaded.value.improver.model}`);
   console.log(`- passScore: ${loaded.value.passScore}`);
