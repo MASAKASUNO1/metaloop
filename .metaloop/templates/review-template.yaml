@@ -1,0 +1,42 @@
+meta:
+  name: Generic UX + Code Review
+  version: "1.0"
+scale:
+  min: 0
+  max: 5
+criteria:
+  - id: hierarchy
+    title: Information Hierarchy
+    weight: 1
+    description: |
+      Priorities are visually clear. Primary information and actions are easy to identify.
+
+  - id: cta_clarity
+    title: CTA Clarity
+    weight: 1
+    description: |
+      Primary action is unambiguous and not competing with too many secondary actions.
+
+  - id: error_feedback
+    title: Error Feedback
+    weight: 1
+    description: |
+      Error states provide immediate, actionable guidance and recovery paths.
+
+  - id: accessibility
+    title: Accessibility
+    weight: 1
+    description: |
+      Keyboard navigation, semantic structure, and color contrast are addressed.
+
+  - id: responsive
+    title: Responsive Behavior
+    weight: 1
+    description: |
+      Layout is stable and usable on both mobile and desktop.
+
+  - id: code_quality
+    title: Code Quality
+    weight: 1
+    description: |
+      Implementation is maintainable, avoids regressions, and includes necessary validation.

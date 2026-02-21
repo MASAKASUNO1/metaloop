@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.metaloop/runs/
+*.log
+.DS_Store

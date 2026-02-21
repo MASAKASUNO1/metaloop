@@ -1,0 +1,45 @@
+# metaloop config
+# projectRoot: target repository root for agents
+projectRoot: .
+
+# Review template YAML
+reviewTemplatePath: ./.metaloop/templates/review-template.yaml
+
+# Optional: only evaluate specific pages when using legacy checklist templates
+# templatePageIds: ["s01_top", "s02_onboarding"]
+
+author: null
+
+reviewer:
+  provider: codex # codex | claude | opencode
+  model: gpt-5-codex
+  options:
+    sandboxMode: read-only
+    approvalPolicy: never
+    skipGitRepoCheck: true
+
+improver:
+  provider: claude # codex | claude | opencode
+  model: claude-sonnet-4-6
+  options:
+    permissionMode: bypassPermissions
+    allowDangerouslySkipPermissions: true
+    maxTurns: 20
+
+# score threshold to stop the loop (0-5)
+passScore: 4
+
+# max review/improve iterations
+maxIterations: 3
+
+# output directory for logs and artifacts
+runOutputDir: ./.metaloop/runs
+
+# stop if an improve step produced no git diff change
+stopOnNoDiff: true
+
+# Optional additional instruction appended to reviewer prompt
+# reviewerInstruction: "Prioritize WCAG 2.2 AA concerns"
+
+# Optional additional instruction appended to improver prompt
+# improverInstruction: "Do not introduce new dependencies"
